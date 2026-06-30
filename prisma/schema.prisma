@@ -1,0 +1,142 @@
+// This is your Prisma schema file.
+// It defines your database structure (tables, columns, and relationships).
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// We are using SQLite for simplicity. The database is stored in a local file called 'dev.db'.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model for Admin Dashboard authentication.
+model User {
+  id       String @id @default(cuid())
+  username String @unique
+  password String
+}
+
+// Skill model: Represents the technical skills shown in the 'Tech Stack' spheres
+// and the 'Skill Network' graph.
+model Skill {
+  id          String @id @default(cuid())
+  name        String
+  category    String
+  level       Int
+  description String
+  projects    String
+  graphX      Float?
+  graphY      Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  link        String?
+  githubUrl   String?
+  liveUrl     String?
+  thumbnail   String?
+  role        String?
+  problem     String?
+  solution    String?
+  impact      String?
+  techStack   String?
+  featured    Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Experience {
+  id        String   @id @default(cuid())
+  role      String
+  company   String
+  team      String?
+  duration  String
+  stack     String
+  points    String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Hobby {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  color       String   @default("#00e5ff")
+  glow        String   @default("rgba(0,229,255,0.3)")
+  iconName    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Resume {
+  id        String   @id @default(cuid())
+  pdfUrl    String?
+  wordUrl   String?
+  linkUrl   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Hero {
+  id         String   @id @default(cuid())
+  name       String
+  title      String
+  intro      String
+  openToWork Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Certification {
+  id            String   @id @default(cuid())
+  title         String
+  issuer        String
+  issuedAt      DateTime
+  credentialUrl String?
+  color         String   @default("#00e5ff")
+  skills        String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ContactLink {
+  id        String   @id @default(cuid())
+  label     String
+  url       String
+  icon      String
+  color     String   @default("#00e5ff")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  content   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  company   String?
+  content   String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
