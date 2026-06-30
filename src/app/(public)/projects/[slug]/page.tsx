@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -18,11 +20,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: project.description,
     },
   };
-}
-
-export async function generateStaticParams() {
-  const projects = await prisma.project.findMany({ select: { slug: true } });
-  return projects.map((project) => ({ slug: project.slug }));
 }
 
 function Section({

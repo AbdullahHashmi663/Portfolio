@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 
 const SITE_URL = "https://abdullahbinzubairhashmi.dev";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await prisma.project.findMany({ select: { slug: true, updatedAt: true } });
 

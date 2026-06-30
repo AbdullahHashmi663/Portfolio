@@ -1,6 +1,8 @@
 import PortfolioShell from '@/components/portfolio/PortfolioShell';
 import { prisma } from '@/lib/prisma';
 
+export const dynamic = 'force-dynamic';
+
 /**
  * Home Page (Main Entry Point)
  *

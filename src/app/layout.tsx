@@ -5,6 +5,8 @@ import "./globals.css";
 /** Canonical production domain */
 const SITE_URL = "https://abdullahbinzubairhashmi.dev";
 
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   themeColor: "#050508",
   width: "device-width",
